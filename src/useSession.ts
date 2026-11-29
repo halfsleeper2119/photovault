@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchAuthSession, fetchUserAttributes } from 'aws-amplify/auth';
+import { fetchAuthSession } from 'aws-amplify/auth';
 
 export type SessionInfo = {
   userId: string;
@@ -8,16 +8,23 @@ export type SessionInfo = {
   isAdmin: boolean;
 };
 
-/** Reads the signed-in user's email and Cognito groups from fresh tokens. */
+/**
+ * Reads the signed-in user's email and Cognito groups from fresh tokens.
+ * Uses ID token claims instead of fetchUserAttributes(): Google (OAuth) sign-ins get
+ * access tokens without the aws.cognito.signin.user.admin scope that API requires.
+ */
 async function readSession(userId: string): Promise<SessionInfo> {
   // forceRefresh picks up groups added by the Post Confirmation trigger or by an admin.
-  const [auth, attrs] = await Promise.all([
-    fetchAuthSession({ forceRefresh: true }),
-    fetchUserAttributes(),
-  ]);
-  const raw = auth.tokens?.accessToken.payload['cognito:groups'];
+  const { tokens } = await fetchAuthSession({ forceRefresh: true });
+  const email = tokens?.idToken?.payload.email;
+  const raw = tokens?.accessToken.payload['cognito:groups'];
   const groups = Array.isArray(raw) ? raw.map(String) : [];
-  return { userId, email: attrs.email ?? '', groups, isAdmin: groups.includes('Admins') };
+  return {
+    userId,
+    email: typeof email === 'string' ? email : '',
+    groups,
+    isAdmin: groups.includes('Admins'),
+  };
 }
 
 export function useSession(userId: string | undefined) {
@@ -30,7 +37,11 @@ export function useSession(userId: string | undefined) {
       .then((s) => {
         if (!cancelled) setSession(s);
       })
-      .catch((err: unknown) => console.error('Failed to load session', err));
+      .catch((err: unknown) => {
+        console.error('Failed to load session', err);
+        // Never leave the UI stuck on "Loading session…".
+        if (!cancelled) setSession({ userId, email: '', groups: [], isAdmin: false });
+      });
     return () => {
       cancelled = true;
     };
