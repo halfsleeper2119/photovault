@@ -19,6 +19,7 @@ import {
   TreatMissingData,
 } from 'aws-cdk-lib/aws-cloudwatch';
 import { SnsAction } from 'aws-cdk-lib/aws-cloudwatch-actions';
+import { Effect, Policy, PolicyStatement } from 'aws-cdk-lib/aws-iam';
 import { Topic } from 'aws-cdk-lib/aws-sns';
 import { EmailSubscription } from 'aws-cdk-lib/aws-sns-subscriptions';
 import { auth } from './auth/resource';
@@ -35,6 +36,35 @@ const backend = defineBackend({
   photoApi,
 });
 
+/* ------------------------------------------------------------------ */
+/* S3 access for the "Users" group                                     */
+/* ------------------------------------------------------------------ */
+// Members of a Cognito group assume that group's IAM role (not the default
+// authenticated role), so the Users group needs its own storage permissions.
+// Each user may write/delete only in photos/<their identity id>/ and read all photos.
+const bucket = backend.storage.resources.bucket;
+const usersGroupRole = backend.auth.resources.groups['Users'].role;
+new Policy(Stack.of(bucket), 'UsersGroupPhotoAccess', {
+  roles: [usersGroupRole],
+  statements: [
+    new PolicyStatement({
+      effect: Effect.ALLOW,
+      actions: ['s3:PutObject', 's3:DeleteObject'],
+      resources: [bucket.bucketArn + '/photos/${cognito-identity.amazonaws.com:sub}/*'],
+    }),
+    new PolicyStatement({
+      effect: Effect.ALLOW,
+      actions: ['s3:GetObject'],
+      resources: [bucket.bucketArn + '/photos/*'],
+    }),
+    new PolicyStatement({
+      effect: Effect.ALLOW,
+      actions: ['s3:ListBucket'],
+      resources: [bucket.bucketArn],
+      conditions: { StringLike: { 's3:prefix': ['photos/', 'photos/*'] } },
+    }),
+  ],
+});
 /* ------------------------------------------------------------------ */
 /* REST API: API Gateway + Lambda, protected by Cognito User Pool      */
 /* ------------------------------------------------------------------ */
