@@ -74,7 +74,9 @@ export default function Upload({
           />
         </label>
         {file && (
-          <img className="preview" src={URL.createObjectURL(file)} alt="Selected file preview" />
+          <p className="muted small">
+            Selected: {file.name} ({Math.round(file.size / 1024)} KB)
+          </p>
         )}
         <label>
           Title
