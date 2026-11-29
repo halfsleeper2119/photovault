@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1010" width="1360" height="1010" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <style>
+      .box { fill: #fff; stroke: #000; stroke-width: 1.6; }
+      .grp { fill: none; stroke: #000; stroke-width: 1; stroke-dasharray: 6 4; }
+      .t { font-size: 15px; font-weight: bold; text-anchor: middle; }
+      .s { font-size: 12px; text-anchor: middle; fill: #333; }
+      .l { font-size: 12px; fill: #000; }
+      .h { font-size: 13px; font-weight: bold; letter-spacing: 0.08em; }
+      .ln { stroke: #000; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .dl { stroke: #000; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; marker-end: url(#a); }
+    </style>
+  </defs>
+
+  <rect width="1360" height="1010" fill="#fff"/>
+  <text x="680" y="30" class="t" font-size="19">PhotoVault: serverless architecture on AWS</text>
+
+  <!-- ============ CI/CD band ============ -->
+  <rect x="20" y="48" width="1320" height="150" class="grp"/>
+  <text x="34" y="68" class="h">CI / CD</text>
+
+  <rect x="40" y="90" width="150" height="80" class="box"/>
+  <text x="115" y="126" class="t">Developer</text>
+  <text x="115" y="146" class="s">git push / PR</text>
+
+  <rect x="250" y="90" width="170" height="80" class="box"/>
+  <text x="335" y="126" class="t">GitHub repo</text>
+  <text x="335" y="146" class="s">main branch</text>
+
+  <rect x="490" y="80" width="330" height="100" class="box"/>
+  <text x="655" y="104" class="t">GitHub Actions (ci.yml)</text>
+  <text x="655" y="126" class="s">ESLint · Prettier check</text>
+  <text x="655" y="144" class="s">Gitleaks (secrets) · CodeQL (SAST)</text>
+  <text x="655" y="162" class="s">Snyk (dependency vulnerabilities)</text>
+
+  <rect x="890" y="80" width="200" height="100" class="box"/>
+  <text x="990" y="110" class="t">AWS Amplify</text>
+  <text x="990" y="128" class="t">Hosting CI/CD</text>
+  <text x="990" y="150" class="s">amplify.yml build on</text>
+  <text x="990" y="166" class="s">every push to main</text>
+
+  <rect x="1150" y="80" width="170" height="100" class="box"/>
+  <text x="1235" y="112" class="t">CDK /</text>
+  <text x="1235" y="130" class="t">CloudFormation</text>
+  <text x="1235" y="152" class="s">ampx pipeline-deploy</text>
+  <text x="1235" y="168" class="s">backend stacks</text>
+
+  <path d="M190,130 L250,130" class="ln"/>
+  <path d="M420,118 L490,118" class="ln"/>
+  <text x="426" y="110" class="l">on push/PR</text>
+  <path d="M420,150 L450,150 L450,192 L860,192 L860,150 L890,150" class="ln"/>
+  <text x="600" y="210" class="l" text-anchor="middle">webhook: push to main → build &amp; deploy (frontend to Hosting, backend via CDK)</text>
+  <path d="M1090,130 L1150,130" class="ln"/>
+
+  <!-- ============ Runtime ============ -->
+  <rect x="20" y="228" width="1320" height="770" class="grp"/>
+  <text x="34" y="248" class="h">RUNTIME (AWS Free Tier)</text>
+
+  <!-- Amplify hosting -->
+  <rect x="40" y="265" width="190" height="85" class="box"/>
+  <text x="135" y="295" class="t">Amplify Hosting</text>
+  <text x="135" y="315" class="s">CDN + static React app</text>
+  <text x="135" y="333" class="s">live HTTPS URL</text>
+
+  <!-- Browser -->
+  <rect x="40" y="410" width="190" height="110" class="box"/>
+  <text x="135" y="448" class="t">User's browser</text>
+  <text x="135" y="468" class="s">React + Amplify JS</text>
+  <text x="135" y="486" class="s">Authenticator UI</text>
+  <path d="M135,350 L135,410" class="ln"/>
+  <text x="142" y="385" class="l">1 load app</text>
+
+  <!-- AppSync -->
+  <rect x="380" y="255" width="240" height="85" class="box"/>
+  <text x="500" y="285" class="t">AWS AppSync</text>
+  <text x="500" y="305" class="s">GraphQL API (Photo model)</text>
+  <text x="500" y="323" class="s">auth: Cognito User Pool</text>
+
+  <!-- DynamoDB -->
+  <rect x="720" y="255" width="220" height="85" class="box"/>
+  <text x="830" y="290" class="t">Amazon DynamoDB</text>
+  <text x="830" y="312" class="s">Photo table (metadata)</text>
+  <path d="M620,297 L720,297" class="ln"/>
+  <text x="634" y="289" class="l">resolvers</text>
+
+  <!-- API Gateway -->
+  <rect x="380" y="420" width="240" height="90" class="box"/>
+  <text x="500" y="450" class="t">Amazon API Gateway</text>
+  <text x="500" y="470" class="s">REST: /health, /profile,</text>
+  <text x="500" y="488" class="s">/admin/test-error (Cognito authorizer)</text>
+
+  <!-- Lambda -->
+  <rect x="720" y="420" width="220" height="90" class="box"/>
+  <text x="830" y="455" class="t">AWS Lambda</text>
+  <text x="830" y="477" class="s">photo-api (Node.js)</text>
+  <path d="M620,465 L720,465" class="ln"/>
+  <text x="636" y="457" class="l">proxy</text>
+
+  <!-- S3 -->
+  <rect x="380" y="590" width="240" height="85" class="box"/>
+  <text x="500" y="622" class="t">Amazon S3</text>
+  <text x="500" y="642" class="s">photos/{identityId}/*</text>
+  <text x="500" y="660" class="s">pre-signed URLs for viewing</text>
+
+  <!-- Identity pool -->
+  <rect x="720" y="590" width="220" height="85" class="box"/>
+  <text x="830" y="620" class="t">Cognito Identity Pool</text>
+  <text x="830" y="640" class="s">temporary IAM credentials</text>
+  <text x="830" y="658" class="s">(per user / per group role)</text>
+  <path d="M720,632 L620,632" class="ln"/>
+  <text x="628" y="624" class="l">IAM role</text>
+
+  <!-- Google -->
+  <rect x="40" y="775" width="190" height="80" class="box"/>
+  <text x="135" y="808" class="t">Google</text>
+  <text x="135" y="828" class="s">OAuth 2.0 / OIDC</text>
+
+  <!-- User pool -->
+  <rect x="380" y="760" width="240" height="115" class="box"/>
+  <text x="500" y="790" class="t">Amazon Cognito</text>
+  <text x="500" y="808" class="t">User Pool</text>
+  <text x="500" y="830" class="s">Hosted UI + Google federation</text>
+  <text x="500" y="848" class="s">Groups: Admins, Users</text>
+  <text x="500" y="864" class="s">issues JWTs (ID / access)</text>
+  <path d="M380,815 L230,815" class="ln"/>
+  <path d="M230,835 L380,835" class="ln"/>
+  <text x="250" y="806" class="l">federate</text>
+
+  <!-- Post confirmation -->
+  <rect x="720" y="775" width="220" height="85" class="box"/>
+  <text x="830" y="805" class="t">Lambda trigger</text>
+  <text x="830" y="825" class="s">Post Confirmation</text>
+  <text x="830" y="843" class="s">AdminAddUserToGroup → Users</text>
+  <path d="M620,805 L720,805" class="ln"/>
+  <path d="M720,840 L620,840" class="ln"/>
+  <text x="628" y="797" class="l">3 new user</text>
+  <text x="628" y="858" class="l">add to group</text>
+
+  <!-- Browser -> services -->
+  <path d="M230,440 L300,440 L300,297 L380,297" class="ln"/>
+  <text x="306" y="285" class="l">4 GraphQL</text>
+    <path d="M230,465 L380,465" class="ln"/>
+  <text x="246" y="458" class="l">5 REST + JWT</text>
+  <path d="M230,495 L300,495 L300,632 L380,632" class="ln"/>
+  <text x="306" y="622" class="l">6 upload/view</text>
+  <path d="M200,520 L200,740 L340,740 L340,790 L380,790" class="ln"/>
+  <text x="208" y="600" class="l">2 sign in</text>
+  <text x="208" y="616" class="l">(Hosted UI)</text>
+
+  <!-- User pool <-> identity pool and authorizers -->
+  <path d="M620,770 L720,670" class="dl"/>
+  <text x="676" y="740" class="l">JWT</text>
+  <text x="676" y="754" class="l">exchange</text>
+  <path d="M560,760 L560,700 L660,700 L660,535 L560,535 L560,510" class="dl"/>
+    <text x="666" y="555" class="l">validate</text>
+  <text x="666" y="569" class="l">JWT</text>
+  <path d="M660,535 L660,360 L560,360 L560,340" class="dl"/>
+
+  <!-- CloudWatch -->
+  <rect x="1030" y="255" width="290" height="420" class="box"/>
+  <text x="1175" y="290" class="t">Amazon CloudWatch</text>
+  <line x1="1050" y1="305" x2="1300" y2="305" stroke="#000"/>
+  <text x="1175" y="338" class="s" font-weight="bold">Logs</text>
+  <text x="1175" y="356" class="s">photo-api, post-confirmation</text>
+  <text x="1175" y="372" class="s">(JSON, 1-week retention)</text>
+  <text x="1175" y="410" class="s" font-weight="bold">Metrics</text>
+  <text x="1175" y="428" class="s">Lambda invocations / errors / duration</text>
+  <text x="1175" y="444" class="s">API Gateway count / 4XX / 5XX / latency</text>
+  <text x="1175" y="460" class="s">AppSync requests / errors</text>
+  <text x="1175" y="498" class="s" font-weight="bold">Dashboard</text>
+  <text x="1175" y="516" class="s">PhotoVaultDashboard</text>
+  <text x="1175" y="554" class="s" font-weight="bold">Alarm</text>
+  <text x="1175" y="572" class="s">photo-api Errors ≥ 1 in 5 min</text>
+  <text x="1175" y="610" class="s">triggered on demand by</text>
+  <text x="1175" y="626" class="s">GET /admin/test-error</text>
+
+  <path d="M940,465 L1030,465" class="ln"/>
+  <text x="950" y="457" class="l">7 logs</text>
+  <text x="950" y="485" class="l">metrics</text>
+  <path d="M940,297 L1030,297" class="dl"/>
+  <text x="950" y="289" class="l">metrics</text>
+  <path d="M940,817 L990,817 L990,640 L1030,640" class="ln"/>
+  <text x="996" y="740" class="l">logs</text>
+
+  <!-- SNS -->
+  <rect x="1060" y="775" width="230" height="85" class="box"/>
+  <text x="1175" y="808" class="t">Amazon SNS</text>
+  <text x="1175" y="828" class="s">alarm topic → email</text>
+  <path d="M1175,675 L1175,775" class="ln"/>
+  <text x="1182" y="728" class="l">8 alarm state change</text>
+
+  <!-- Legend -->
+  <text x="40" y="930" class="l">Solid arrow: request / data flow</text><text x="300" y="930" class="l">Dashed arrow: token validation / credential exchange / metrics</text>
+  <text x="40" y="952" class="l">All AppSync operations, REST /profile and /admin/test-error, and all S3 access require a signed-in Cognito user.</text>
+  <text x="40" y="974" class="l">Numbers follow a typical session: load app → sign in with Google → default group → GraphQL → REST → S3 → monitoring.</text>
+</svg>
