@@ -14,8 +14,7 @@ const schema = a.schema({
       description: a.string(),
       imageKey: a.string().required(),
       uploaderEmail: a.string(),
-      // Owners cannot hand a record over to someone else.
-            // Everyone signed in can read the owner; nobody can reassign a photo to someone else.
+      // Everyone signed in can read the owner; nobody can reassign a photo to someone else.
       owner: a
         .string()
         .authorization((allow) => [
@@ -23,6 +22,7 @@ const schema = a.schema({
           allow.authenticated().to(['read']),
           allow.group('Admins').to(['read', 'delete']),
         ]),
+    })
     .authorization((allow) => [
       allow.owner(),
       allow.authenticated().to(['read']),
