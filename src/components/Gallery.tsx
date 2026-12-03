@@ -57,7 +57,11 @@ export default function Gallery({ session }: { session: SessionInfo }) {
     };
   }, []);
 
-  const canDelete = (p: Photo) => session.isAdmin || (p.owner ?? '').includes(session.userId);
+  // UI hint only: AppSync and S3 enforce the real permission on delete.
+  const canDelete = (p: Photo) =>
+    session.isAdmin ||
+    (p.owner ?? '').split('::')[0] === session.userId ||
+    (session.email !== '' && p.uploaderEmail === session.email);
 
   const handleDelete = async (p: Photo) => {
     if (!window.confirm(`Delete "${p.title}"?`)) return;

@@ -17,10 +17,12 @@ async function readSession(userId: string): Promise<SessionInfo> {
   // forceRefresh picks up groups added by the Post Confirmation trigger or by an admin.
   const { tokens } = await fetchAuthSession({ forceRefresh: true });
   const email = tokens?.idToken?.payload.email;
+  const sub = tokens?.idToken?.payload.sub;
   const raw = tokens?.accessToken.payload['cognito:groups'];
   const groups = Array.isArray(raw) ? raw.map(String) : [];
   return {
-    userId,
+    // The token's sub is the ID AppSync stores in each photo's owner field.
+    userId: typeof sub === 'string' ? sub : userId,
     email: typeof email === 'string' ? email : '',
     groups,
     isAdmin: groups.includes('Admins'),
